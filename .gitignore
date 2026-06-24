@@ -1,0 +1,22 @@
+/.idea/
+/.vscode/
+
+# Runtime logs and generated local state
+/storage/*.log
+/storage/*.err
+/storage/*.out
+/storage/mail.log
+
+# User-uploaded files should live on the server, not in source control
+/public/storage/uploads/*
+!/public/storage/uploads/.gitkeep
+!/public/storage/uploads/covers/
+/public/storage/uploads/covers/*
+!/public/storage/uploads/covers/.gitkeep
+!/public/storage/uploads/profiles/
+/public/storage/uploads/profiles/*
+!/public/storage/uploads/profiles/.gitkeep
+
+# OS/editor noise
+Thumbs.db
+.DS_Store

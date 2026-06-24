@@ -1,0 +1,14 @@
+Google Sign-In setup for Planet Book
+
+1. Open Google Cloud Console and create an OAuth 2.0 Client ID for a Web application.
+2. Add this Authorized redirect URI:
+   http://localhost/planet_book/public/auth/google/callback
+3. Set these environment variables before running the project:
+   GOOGLE_CLIENT_ID=your-client-id
+   GOOGLE_CLIENT_SECRET=your-client-secret
+
+If you use the temporary PHP server on port 8087 for testing, also add this redirect URI in Google Cloud:
+   http://127.0.0.1:8087/auth/google/callback
+
+Then set:
+   GOOGLE_REDIRECT_URI=http://127.0.0.1:8087/auth/google/callback

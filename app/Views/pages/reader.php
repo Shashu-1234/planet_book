@@ -1,0 +1,5 @@
+<?php use App\Core\Security; ?>
+<section class="reader-shell">
+    <aside><h2><?= Security::e($book['title'] ?? 'Reader') ?></h2><p>Continue from page <?= (int)($history['last_page'] ?? 1) ?></p><?php foreach ($bookmarks as $mark): ?><div class="bookmark">Page <?= (int)$mark['page_number'] ?> <?= Security::e($mark['note']) ?></div><?php endforeach; ?></aside>
+    <div class="reader-pane"><?php if (!empty($book['pdf_file'])): ?><iframe src="<?= uploaded_asset($book['pdf_file']) ?>"></iframe><?php else: ?><div class="empty-state">PDF is not available for this book.</div><?php endif; ?><form class="reader-tools" method="post"><?= csrf_field() ?><input class="form-control" type="number" min="1" name="page_number" value="<?= (int)($history['last_page'] ?? 1) ?>"><input class="form-control" type="number" min="0" max="100" name="progress_percent" value="<?= (int)($history['progress_percent'] ?? 0) ?>"><label class="form-check"><input class="form-check-input" type="checkbox" name="bookmark" value="1"> Bookmark</label><input class="form-control" name="note" placeholder="Note"><button class="btn btn-primary">Save</button></form></div>
+</section>
